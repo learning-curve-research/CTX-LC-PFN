@@ -1,0 +1,17 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+
+# Environment of the Chronos-2 baseline (experiments/eval_cutoff.py --model chronos-2).
+# The paper's numbers were obtained with chronos-forecasting 2.3.1, torch 2.6.0, numpy 2.2.2.
+#   apptainer build env/chronos2.sif env/chronos2.def
+
+%post
+    pip install --no-cache-dir chronos-forecasting==2.3.1 h5py tqdm
+
+%test
+    python - <<'PY'
+import torch, h5py, tqdm, numpy
+from chronos import Chronos2Pipeline
+print("torch", torch.__version__, "| cuda build", torch.version.cuda)
+print("chronos Chronos2Pipeline import OK; h5py", h5py.__version__)
+PY
